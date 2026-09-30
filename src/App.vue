@@ -1,53 +1,52 @@
 <script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue';
-
-// ─── DARK / LIGHT MODE ────────────────────────────────────────
-const isDark = ref(true);
-const toggleTheme = () => {
-  isDark.value = !isDark.value;
-  document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
-};
-onMounted(() => {
-  document.documentElement.setAttribute('data-theme', 'dark');
-});
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 
 // ─── DATA PROFIL ──────────────────────────────────────────────
-const profil = ref({
-  namaSingkat:      "About Me",
-  namaPanggilan:    "Adrian",
-  namaLengkap:      "Adrian Haikal",
-  deskripsiPendek:  "I am a fresh graduate with a GPA of 3.X who is interested in the field of frontend development.",
-  email:            "ikoladrian@gmail.com",
-  foto:             "/assets/myprofil.jpeg",
-  statusTersedia:   true,
-});
+const profil = {
+  logo:            "Adrian",
+  namaPanggilan:   "Adrian",
+  namaLengkap:     "Adrian Haikal",
+  peran:           "Full Stack Developer",
+  // TODO: ganti "3.X" dengan IPK asli / ubah kalimatnya sebelum dipublikasikan
+  deskripsiPendek: "I am a fresh graduate with a GPA of 3.X who is interested in the field of frontend development.",
+  email:           "ikoladrian@gmail.com",
+  foto:            "/assets/myprofile.png",
+  statusTersedia:  true,
+};
 
-const menu = ref([
-  { id: 1, nama: "Beranda",  href: "#beranda"  },
-  { id: 2, nama: "Tentang",  href: "#tentang"  },
-  { id: 3, nama: "Proyek",   href: "#proyek"   },
-  { id: 4, nama: "Kontak",   href: "#kontak"   },
-]);
+const mailUrl = computed(
+  () => `https://mail.google.com/mail/?view=cm&fs=1&to=${profil.email}`
+);
 
-const keahlian = ref([
-  { nama: "Vue.js",            ikon: "fa-brands fa-vuejs",   warna: "clr-vue"   },
-  { nama: "Nuxt.js",           ikon: "fa-brands fa-vuejs",   warna: "clr-nuxt"  },
-  { nama: "JavaScript (ES6+)", ikon: "fa-brands fa-js",      warna: "clr-js"    },
-  { nama: "HTML & CSS",        ikon: "fa-brands fa-html5",   warna: "clr-html"  },
-  { nama: "Tailwind CSS",      ikon: "fa-solid fa-wind",     warna: "clr-tw"    },
-  { nama: "Git & GitHub",      ikon: "fa-brands fa-github",  warna: "clr-git"   },
-  { nama: "Gin Framework",     ikon: "fa-brands fa-golang",  warna: "clr-go"    },
-  { nama: "MySQL",             ikon: "fa-solid fa-database", warna: "clr-mysql" },
-  { nama: "Ubuntu",            ikon: "fa-brands fa-ubuntu",  warna: "clr-ubuntu"},
-  { nama: "PHP",               ikon: "fa-brands fa-php",     warna: "clr-php"   },
-  { nama: "Vercel",            ikon: "fa-solid fa-square-caret-up", warna: "clr-git" },
-]);
+const menu = [
+  { id: 1, nama: "Home", href: "#beranda" },
+  { id: 2, nama: "About", href: "#tentang" },
+  { id: 3, nama: "Project",  href: "#proyek"  },
+  { id: 4, nama: "Contact",  href: "#kontak"  },
+];
+const sectionIds = menu.map(m => m.href.slice(1));
 
-const proyek = ref([
+const keahlian = [
+  { nama: "Vue.js",            ikon: "fa-brands fa-vuejs",          warna: "clr-vue"    },
+  { nama: "Nuxt.js",           ikon: "fa-brands fa-vuejs",          warna: "clr-nuxt"   },
+  { nama: "React",             ikon: "fa-brands fa-react",          warna: "clr-react"  },
+  { nama: "JavaScript (ES6+)", ikon: "fa-brands fa-js",             warna: "clr-js"     },
+  { nama: "HTML & CSS",        ikon: "fa-brands fa-html5",          warna: "clr-html"   },
+  { nama: "Tailwind CSS",      ikon: "fa-solid fa-wind",            warna: "clr-tw"     },
+  { nama: "Git & GitHub",      ikon: "fa-brands fa-github",         warna: "clr-git"    },
+  { nama: "Gin Framework",     ikon: "fa-brands fa-golang",         warna: "clr-go"     },
+  { nama: "MySQL",             ikon: "fa-solid fa-database",        warna: "clr-mysql"  },
+  { nama: "Ubuntu",            ikon: "fa-brands fa-ubuntu",         warna: "clr-ubuntu" },
+  { nama: "PHP",               ikon: "fa-brands fa-php",            warna: "clr-php"    },
+  { nama: "Vercel",            ikon: "fa-solid fa-square-caret-up", warna: "clr-git"    },
+];
+
+// github / link diisi null jika belum ada → tombolnya otomatis disembunyikan
+const proyek = [
   {
     id: 1,
     judul: "Activity Monitoring System",
-    deskripsi: "Program monitoring dan pemantauan aktivitas yang terintegrasi exproler dengan webcam dan screen recording untuk mendeteksi aktivitas pengguna",
+    deskripsi: "Program pemantauan aktivitas yang terintegrasi dengan Explorer, webcam, dan screen recording untuk mendeteksi aktivitas pengguna.",
     teknologi: [
       { nama: "Python",  ikon: "fa-brands fa-python" },
       { nama: "OpenCV",  img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" },
@@ -56,7 +55,7 @@ const proyek = ref([
       { nama: "Numpy",   img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" },
     ],
     github: "https://github.com/Theikol/WhatIsHeDoing-.git",
-    link: "#",
+    link: null,
   },
   {
     id: 2,
@@ -69,13 +68,13 @@ const proyek = ref([
       { nama: "Cloudflare", ikon: "fa-solid fa-cloud" },
       { nama: "API",        ikon: "fa-solid fa-plug" },
     ],
-    github: "#",
+    github: null,
     link: "https://ikolcineverse.online",
   },
   {
     id: 3,
     judul: "Dashboard Management Keuangan",
-    deskripsi: "Sistem pencatatan pemasukan & pengeluaran serta analisis keuangan dengan php native dan mysql",
+    deskripsi: "Sistem pencatatan pemasukan & pengeluaran serta analisis keuangan dengan PHP native dan MySQL.",
     teknologi: [
       { nama: "PHP",    ikon: "fa-brands fa-php" },
       { nama: "MySQL",  ikon: "fa-solid fa-database" },
@@ -84,38 +83,99 @@ const proyek = ref([
       { nama: "CSS",    ikon: "fa-brands fa-css3-alt" },
     ],
     github: "https://github.com/Theikol/FinancialManagement.git",
-    link: "#",
+    link: null,
   },
+  {
+    id: 4, // sebelumnya duplikat id 3 → bikin :key bentrok
+    judul: "Deteksi Getaran dan Peringatan Gempa Bumi",
+    deskripsi: "Rekayasa IoT untuk deteksi getaran dan peringatan dini gempa bumi yang terintegrasi dengan perangkat lunak dan server terkait.",
+    teknologi: [
+      { nama: "C++",        ikon: "fa-solid fa-microchip" },
+      { nama: "MySQL",      ikon: "fa-solid fa-database" },
+      { nama: "React",      ikon: "fa-brands fa-react" },
+      { nama: "JavaScript", ikon: "fa-brands fa-js" },
+      { nama: "HTML",       ikon: "fa-brands fa-html5" },
+      { nama: "CSS",        ikon: "fa-brands fa-css3-alt" },
+    ],
+    github: "https://github.com/Theikol/Earthquake-Warning.git",
+    link: null,
+  },
+];
+
+const sosial = computed(() => [
+  { nama: "GitHub",    url: "https://github.com/Theikol",                       ikon: "fa-brands fa-github"      },
+  { nama: "LinkedIn",  url: "https://linkedin.com/in/adrian-haikal-60aa03320",  ikon: "fa-brands fa-linkedin-in" },
+  { nama: "Instagram", url: "https://instagram.com/adrianhaikall_",             ikon: "fa-brands fa-instagram"   },
+  { nama: "Email",     url: mailUrl.value,                                      ikon: "fa-regular fa-envelope"   },
 ]);
 
-const sosial = ref([
-  { nama: "GitHub",    url: "https://github.com/Theikol",                                              ikon: "fa-brands fa-github"      },
-  { nama: "LinkedIn",  url: "https://linkedin.com/in/adrian-haikal-60aa03320",                         ikon: "fa-brands fa-linkedin-in" },
-  { nama: "Instagram", url: "https://instagram.com/adrianhaikall_",                                    ikon: "fa-brands fa-instagram"   },
-  { nama: "Email",     url: "https://mail.google.com/mail/?view=cm&fs=1&to=adrianhaikall@gmail.com",   ikon: "fa-regular fa-envelope"   },
-]);
+// ─── TEMA (tersimpan + ikut preferensi sistem) ────────────────
+const isDark = ref(true);
+
+const applyTheme = () => {
+  document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
+};
+const toggleTheme = () => {
+  isDark.value = !isDark.value;
+  applyTheme();
+  try { localStorage.setItem('theme', isDark.value ? 'dark' : 'light'); } catch { /* abaikan */ }
+};
+const initTheme = () => {
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch { /* abaikan */ }
+  isDark.value = saved
+    ? saved === 'dark'
+    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme();
+};
 
 // ─── UI STATE ─────────────────────────────────────────────────
 const menuTerbuka   = ref(false);
 const isScrolled    = ref(false);
 const activeSection = ref('beranda');
+const fotoError     = ref(false);
 
-// ─── SCROLL HANDLER ──────────────────────────────────────────
-const handleScroll = () => {
+// ─── SCROLL HANDLER (dibatasi 1x per frame) ───────────────────
+let ticking = false;
+const updateScroll = () => {
   isScrolled.value = window.scrollY > 20;
-  const sections = ['beranda', 'tentang', 'proyek', 'kontak'];
-  for (const id of sections) {
-    const el = document.getElementById(id);
-    if (el) {
-      const { top } = el.getBoundingClientRect();
-      if (top <= 80) activeSection.value = id;
+
+  const nearBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+
+  if (nearBottom) {
+    activeSection.value = sectionIds[sectionIds.length - 1];
+  } else {
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 100) activeSection.value = id;
     }
   }
+  ticking = false;
+};
+const handleScroll = () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(updateScroll);
 };
 
-// ─── INTERSECTION OBSERVER (scroll-reveal) ────────────────────
+const handleKey = (e) => {
+  if (e.key === 'Escape') menuTerbuka.value = false;
+};
+const handleResize = () => {
+  if (window.innerWidth >= 768) menuTerbuka.value = false;
+};
+
+// ─── SCROLL REVEAL ────────────────────────────────────────────
 let observer = null;
 const initReveal = () => {
+  const items = document.querySelectorAll('.reveal');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('revealed'));
+    return;
+  }
   observer = new IntersectionObserver(
     (entries) => {
       entries.forEach(e => {
@@ -127,75 +187,77 @@ const initReveal = () => {
     },
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
   );
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  items.forEach(el => observer.observe(el));
 };
 
-// ─── LIFECYCLE ───────────────────────────────────────────────
-onMounted(() => {
+// ─── LIFECYCLE (satu onMounted saja) ──────────────────────────
+onMounted(async () => {
+  initTheme();
   window.addEventListener('scroll', handleScroll, { passive: true });
-  setTimeout(initReveal, 100);
+  window.addEventListener('keydown', handleKey);
+  window.addEventListener('resize', handleResize);
+  updateScroll();
+  await nextTick();
+  initReveal();
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+  window.removeEventListener('keydown', handleKey);
+  window.removeEventListener('resize', handleResize);
   observer?.disconnect();
 });
 </script>
 
 <template>
   <div class="site-wrapper">
+    <a href="#tentang" class="skip-link">Lewati ke konten</a>
 
-    <!-- ░░ BACKGROUND GRID DECORATION ░░ -->
     <div class="bg-grid" aria-hidden="true"></div>
 
-    <!-- ═══════════════════════════════════════
-         NAVIGASI
-    ════════════════════════════════════════ -->
-    <nav class="navbar" :class="{ scrolled: isScrolled }">
+    <!-- ═══════════════ NAVIGASI ═══════════════ -->
+    <nav class="navbar" :class="{ scrolled: isScrolled }" aria-label="Navigasi utama">
       <div class="container nav-inner">
+        <a href="#beranda" class="logo">{{ profil.logo }}<span class="accent">.</span></a>
 
-        <!-- Logo -->
-        <a href="#beranda" class="logo">
-          {{ profil.namaSingkat }}<span class="accent">.</span>
-        </a>
-
-        <!-- Menu Desktop -->
         <ul class="nav-links" role="list">
           <li v-for="item in menu" :key="item.id">
             <a
               :href="item.href"
               class="nav-link"
               :class="{ active: activeSection === item.href.slice(1) }"
+              :aria-current="activeSection === item.href.slice(1) ? 'true' : undefined"
             >{{ item.nama }}</a>
           </li>
         </ul>
 
-        <!-- Theme Toggle + Hamburger -->
         <div class="nav-right">
           <button
             class="theme-btn"
+            type="button"
             @click="toggleTheme"
-            :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-            :title="isDark ? 'Light mode' : 'Dark mode'"
+            :aria-label="isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'"
+            :title="isDark ? 'Mode terang' : 'Mode gelap'"
           >
-            <i :class="isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
+            <i :class="isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'" aria-hidden="true"></i>
           </button>
 
           <button
             class="menu-btn"
+            type="button"
             :class="{ open: menuTerbuka }"
             @click="menuTerbuka = !menuTerbuka"
             :aria-expanded="menuTerbuka"
-            aria-label="Toggle menu"
+            aria-controls="mobile-menu"
+            aria-label="Buka/tutup menu"
           >
             <span></span><span></span><span></span>
           </button>
         </div>
       </div>
 
-      <!-- Menu Mobile -->
       <Transition name="slide-down">
-        <div v-show="menuTerbuka" class="mobile-menu">
+        <div v-show="menuTerbuka" id="mobile-menu" class="mobile-menu">
           <a
             v-for="item in menu"
             :key="item.id"
@@ -207,259 +269,249 @@ onUnmounted(() => {
       </Transition>
     </nav>
 
-    <!-- ═══════════════════════════════════════
-         BERANDA — HERO
-    ════════════════════════════════════════ -->
-    <section id="beranda" class="hero">
-      <div class="container hero-inner">
+    <main>
+      <!-- ═══════════════ HERO ═══════════════ -->
+      <section id="beranda" class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="hero-greeting reveal" style="--delay:.1s">
+              <span class="dot" aria-hidden="true"></span> Hello, my name is
+            </p>
+            <h1 class="hero-name reveal" style="--delay:.25s">
+              {{ profil.namaLengkap }}<span class="accent">.</span>
+            </h1>
+            <p class="hero-sub reveal" style="--delay:.4s">
+              I'm a <em>{{ profil.peran }}</em>.
+            </p>
+            <p class="hero-desc reveal" style="--delay:.55s">
+              {{ profil.deskripsiPendek }}
+            </p>
 
-        <!-- Teks Hero -->
-        <div class="hero-text">
-          <p class="hero-greeting reveal" style="--delay:.1s">
-            <span class="dot"></span> Hello!, My Name is
-          </p>
-          <h1 class="hero-name reveal" style="--delay:.25s">
-            {{ profil.namaLengkap }}<span class="accent">.</span>
-          </h1>
-          <h2 class="hero-sub reveal" style="--delay:.4s">
-            I'am a &nbsp;<em>Full Stack Developer</em>.
-          </h2>
-          <p class="hero-desc reveal" style="--delay:.55s">
-            {{ profil.deskripsiPendek }}
-          </p>
-
-          <!-- Badge Tersedia -->
-          <div v-if="profil.statusTersedia" class="badge reveal" style="--delay:.65s">
-            <span class="badge-dot"></span>
-            I am open to work!
-          </div>
-
-          <div class="hero-cta reveal" style="--delay:.7s">
-            <a href="#proyek" class="btn-primary">Lihat Karya</a>
-            <a href="#kontak" class="btn-outline">Hubungi Saya</a>
-          </div>
-        </div>
-
-        <!-- FOTO PROFIL -->
-        <div class="hero-photo reveal" style="--delay:.3s">
-          <div class="photo-frame">
-            <img
-              v-if="profil.foto"
-              :src="profil.foto"
-              :alt="`Foto ${profil.namaLengkap}`"
-              class="photo-img"
-            />
-            <div v-else class="photo-placeholder">
-              <i class="fa-regular fa-user photo-icon"></i>
-              <p class="photo-hint">Foto Anda di sini</p>
-              <code class="photo-code">profil.foto = '/assets/myprofil.jpeg'</code>
+            <div v-if="profil.statusTersedia" class="badge reveal" style="--delay:.65s">
+              <span class="badge-dot" aria-hidden="true"></span>
+              I am open to work!
             </div>
-            <div class="photo-border" aria-hidden="true"></div>
-          </div>
-        </div>
 
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         TENTANG SAYA
-    ════════════════════════════════════════ -->
-    <section id="tentang" class="section bg-alt">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-num">01.</span>
-          <h2 class="section-title">Tentang Saya</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-text">
-            <p class="reveal" style="--delay:.1s">
-              Halo! Nama saya <strong>{{ profil.namaPanggilan }}</strong> dan saya sangat
-              tertarik dalam menciptakan hal-hal yang hidup di internet. Minat saya
-              pada pengembangan web dan ini adalah hobi yang saya tekuni sejak masa perkuliahan.
-            </p>
-            <p class="reveal" style="--delay:.2s">
-              Saat ini, fokus utama saya adalah membangun produk yang aksesibel,
-              inklusif, dan memberikan pengalaman digital memuaskan menggunakan
-              <span class="accent-text">Vue.js, React</span> dan ekosistemnya.
-            </p>
+            <div class="hero-cta reveal" style="--delay:.7s">
+              <a href="#proyek" class="btn-primary">Lihat Karya</a>
+              <a href="#kontak" class="btn-outline">Hubungi Saya</a>
+            </div>
           </div>
 
-          <div class="skill-card reveal" style="--delay:.15s">
-            <h3 class="skill-title">
-              <i class="fa-solid fa-code accent-text"></i>
-              Teknologi yang saya kuasai
-            </h3>
-            <ul class="skill-grid" role="list">
-              <li
-                v-for="(skill, i) in keahlian"
-                :key="skill.nama"
-                class="skill-item reveal"
-                :style="`--delay:${0.1 + i * 0.07}s`"
-              >
-                <i :class="[skill.ikon, skill.warna]"></i>
-                <span>{{ skill.nama }}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         PROYEK
-    ════════════════════════════════════════ -->
-    <section id="proyek" class="section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-num">02.</span>
-          <h2 class="section-title">Hal yang Telah Saya Buat</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="projects-grid">
-          <article
-            v-for="(p, i) in proyek"
-            :key="p.id"
-            class="project-card reveal"
-            :style="`--delay:${i * 0.1}s`"
-          >
-            <div class="project-top">
-              <i class="fa-regular fa-folder project-folder"></i>
-              <div class="project-links">
-                <a v-if="p.github" :href="p.github" target="_blank" rel="noopener" aria-label="GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-                <a v-if="p.link" :href="p.link" target="_blank" rel="noopener" aria-label="Live demo">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
+          <div class="hero-photo reveal" style="--delay:.3s">
+            <div class="photo-frame">
+              <img
+                v-if="profil.foto && !fotoError"
+                :src="profil.foto"
+                :alt="`Foto ${profil.namaLengkap}`"
+                class="photo-img"
+                width="360"
+                height="410"
+                @error="fotoError = true"
+              />
+              <div v-else class="photo-placeholder">
+                <i class="fa-regular fa-user photo-icon" aria-hidden="true"></i>
+                <p class="photo-hint">Foto belum tersedia</p>
+                <code class="photo-code">profil.foto = '/assets/myprofile.png'</code>
               </div>
+              <div class="photo-border" aria-hidden="true"></div>
             </div>
-            <h3 class="project-title">{{ p.judul }}</h3>
-            <p class="project-desc">{{ p.deskripsi }}</p>
-            <ul class="project-tech" role="list">
-              <li v-for="tech in p.teknologi" :key="tech.nama" class="tech-item">
-                <i v-if="tech.ikon" :class="tech.ikon"></i>
-                <img v-else-if="tech.img" :src="tech.img" :alt="tech.nama" style="width:14px;height:14px;object-fit:contain;" />
-                <span>{{ tech.nama }}</span>
-              </li>
-            </ul>
-          </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ═══════════════════════════════════════
-         KONTAK
-    ════════════════════════════════════════ -->
-    <section id="kontak" class="section bg-alt">
-      <div class="container">
-        <div class="contact-wrap reveal">
-          <p class="contact-eyebrow">
-            <span class="section-num">03.</span> Apa Selanjutnya?
-          </p>
-          <h2 class="contact-title">Mari Terhubung</h2>
-          <p class="contact-desc">
-            Saat ini saya terbuka untuk peluang baru. Kotak masuk saya selalu terbuka.
-            Baik Anda punya pertanyaan, tawaran pekerjaan, atau sekadar ingin menyapa,
-            saya akan berusaha membalas secepat mungkin!
-          </p>
-          <a href="https://mail.google.com/mail/?view=cm&to=ikoladrian@gmail.com" class="btn-outline btn-lg reveal" style="--delay:.2s">
-            Send Message <i class="fa-regular fa-paper-plane"></i>
-          </a>
+      <!-- ═══════════════ TENTANG ═══════════════ -->
+      <section id="tentang" class="section bg-alt" aria-labelledby="judul-tentang">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-num">01.</span>
+            <h2 id="judul-tentang" class="section-title">Tentang Saya</h2>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-text">
+              <p class="reveal" style="--delay:.1s">
+                Halo! Nama saya <strong>{{ profil.namaPanggilan }}</strong> dan saya sangat
+                tertarik menciptakan hal-hal yang menarik pada internet saat ini. develope web adalah
+                hobi yang saya tekuni sejak masa perkuliahan.
+              </p>
+              <p class="reveal" style="--delay:.2s">
+                Saat ini fokus utama saya adalah membangun produk yang aksesibel,
+                inklusif, memecah masalah menjadi beberapa bagian, dan memberi solusi digital yang sesuai menggunakan
+                <span class="accent-text">Vue.js, React</span> beserta ekosistemnya.
+              </p>
+            </div>
+
+            <div class="skill-card reveal" style="--delay:.15s">
+              <h3 class="skill-title">
+                <i class="fa-solid fa-code accent-text" aria-hidden="true"></i>
+                Teknologi yang saya kuasai
+              </h3>
+              <ul class="skill-grid" role="list">
+                <li
+                  v-for="(skill, i) in keahlian"
+                  :key="skill.nama"
+                  class="skill-item reveal"
+                  :style="`--delay:${0.1 + i * 0.05}s`"
+                >
+                  <i :class="[skill.ikon, skill.warna]" aria-hidden="true"></i>
+                  <span>{{ skill.nama }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ═══════════════════════════════════════
-         FOOTER
-    ════════════════════════════════════════ -->
+      <!-- ═══════════════ PROYEK ═══════════════ -->
+      <section id="proyek" class="section" aria-labelledby="judul-proyek">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-num">02.</span>
+            <h2 id="judul-proyek" class="section-title">Hal yang Telah Saya Buat</h2>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="projects-grid">
+            <article
+              v-for="(p, i) in proyek"
+              :key="p.id"
+              class="project-card reveal"
+              :style="`--delay:${i * 0.1}s`"
+            >
+              <div class="project-top">
+                <i class="fa-regular fa-folder project-folder" aria-hidden="true"></i>
+                <div class="project-links">
+                  <a v-if="p.github" :href="p.github" target="_blank" rel="noopener noreferrer"
+                     :aria-label="`Kode sumber ${p.judul} di GitHub`">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  </a>
+                  <a v-if="p.link" :href="p.link" target="_blank" rel="noopener noreferrer"
+                     :aria-label="`Buka demo ${p.judul}`">
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">{{ p.judul }}</h3>
+              <p class="project-desc">{{ p.deskripsi }}</p>
+              <ul class="project-tech" role="list">
+                <li v-for="tech in p.teknologi" :key="tech.nama" class="tech-item">
+                  <i v-if="tech.ikon" :class="tech.ikon" aria-hidden="true"></i>
+                  <img v-else-if="tech.img" :src="tech.img" alt="" class="tech-img" loading="lazy" />
+                  <span>{{ tech.nama }}</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ KONTAK ═══════════════ -->
+      <section id="kontak" class="section bg-alt" aria-labelledby="judul-kontak">
+        <div class="container">
+          <div class="contact-wrap reveal">
+            <p class="contact-eyebrow">
+              <span class="section-num">03.</span> Apa Selanjutnya?
+            </p>
+            <h2 id="judul-kontak" class="contact-title">Mari Terhubung</h2>
+            <p class="contact-desc">
+              Saat ini saya terbuka untuk peluang baru. inbox saya selalu terbuka baik Anda punya pertanyaan, sesuatu yang didiskusikan, tawaran pekerjaan, atau sekadar ingin menyapa,
+              saya akan berusaha membalas secepat mungkin!
+            </p>
+            <a :href="mailUrl" target="_blank" rel="noopener noreferrer" class="btn-outline btn-lg">
+              Send Message <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
     <footer class="footer">
-      <div class="footer-social md-hide">
-        <a v-for="s in sosial" :key="s.nama" :href="s.url" target="_blank" rel="noopener" :aria-label="s.nama">
-          <i :class="s.ikon"></i>
+      <div class="footer-social lg-hide">
+        <a v-for="s in sosial" :key="s.nama" :href="s.url" target="_blank" rel="noopener noreferrer" :aria-label="s.nama">
+          <i :class="s.ikon" aria-hidden="true"></i>
         </a>
       </div>
-      <p>© 2026  <span class="accent-text">{{ profil.namaPanggilan }}</span> All Rights Reserved</p>
-      <p class="footer-sub">Vue 3 + Tailwind CSS</p>
+      <p>© {{ new Date().getFullYear() }} <span class="accent-text">{{ profil.namaPanggilan }}</span>. All Rights Reserved.</p>
+      <p class="footer-sub">Built with Vue 3</p>
     </footer>
 
-    <!-- Sidebar Sosial (Desktop) -->
-    <aside class="sidebar-social" aria-label="Social links">
+    <!-- Sidebar (desktop lebar) -->
+    <aside class="sidebar-social" aria-label="Tautan sosial">
       <ul role="list">
         <li v-for="s in sosial" :key="s.nama">
-          <a :href="s.url" target="_blank" rel="noopener" :aria-label="s.nama">
-            <i :class="s.ikon"></i>
+          <a :href="s.url" target="_blank" rel="noopener noreferrer" :aria-label="s.nama">
+            <i :class="s.ikon" aria-hidden="true"></i>
           </a>
         </li>
       </ul>
     </aside>
 
-    <!-- Sidebar Email (Desktop) -->
     <aside class="sidebar-email" aria-label="Email">
-      <a href="https://mail.google.com/mail/?view=cm&to=ikoladrian@gmail.com" class="email-link">ikoladrian@gmail.com</a>
+      <a :href="mailUrl" target="_blank" rel="noopener noreferrer" class="email-link">{{ profil.email }}</a>
     </aside>
-
   </div>
 </template>
 
 <style>
-/* ═══════════════════════════════════════════════════════════════
-   FONT IMPORT
-════════════════════════════════════════════════════════════════ */
+/* Catatan: pindahkan @import font ke <head> index.html (dengan <link rel="preconnect">)
+   agar render lebih cepat. Font Awesome juga harus dimuat di index.html. */
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap');
 
-/* ═══════════════════════════════════════════════════════════════
-   DARK MODE (default)
-════════════════════════════════════════════════════════════════ */
+/* ─── TEMA GELAP (default) ─────────────────────────────────── */
 :root,
 [data-theme="dark"] {
-  --bg:        #0c0b1a;
-  --bg-alt:    #110f22;
-  --surface:   #181530;
-  --border:    rgba(255,255,255,.07);
-  --accent:    #a78bfa;
-  --accent-2:  #60a5fa;
-  --accent-dim:#a78bfa22;
-  --text:      #bfc0d8;
-  --text-dim:  #5e5f7e;
-  --heading:   #e8e8f4;
-  --grid-line: rgba(167,139,250,.025);
-  --glow:      rgba(167,139,250,.07);
+  color-scheme: dark;
+  --bg:         #0c0b1a;
+  --bg-alt:     #110f22;
+  --surface:    #181530;
+  --border:     rgba(255,255,255,.07);
+  --accent:     #a78bfa;
+  --accent-2:   #60a5fa;
+  --accent-dim: #a78bfa22;
+  --text:       #bfc0d8;
+  --text-dim:   #8384a3;   /* dinaikkan dari #5e5f7e agar kontras terbaca (WCAG AA) */
+  --heading:    #e8e8f4;
+  --grid-line:  rgba(167,139,250,.025);
+  --glow:       rgba(167,139,250,.07);
+  --nav-bg:     rgba(12,11,26,.88);
+  --menu-bg:    rgba(12,11,26,.97);
+  --scrollbar:  #2a2550;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   LIGHT MODE
-════════════════════════════════════════════════════════════════ */
+/* ─── TEMA TERANG ──────────────────────────────────────────── */
 [data-theme="light"] {
-  --bg:        #f5f4ff;
-  --bg-alt:    #eeeeff;
-  --surface:   #ffffff;
-  --border:    rgba(100,80,200,.12);
-  --accent:    #7c3aed;
-  --accent-2:  #2563eb;
-  --accent-dim:#7c3aed15;
-  --text:      #3d3857;
-  --text-dim:  #8a85a8;
-  --heading:   #1a1530;
-  --grid-line: rgba(124,58,237,.04);
-  --glow:      rgba(124,58,237,.06);
+  color-scheme: light;
+  --bg:         #f5f4ff;
+  --bg-alt:     #eeeeff;
+  --surface:    #ffffff;
+  --border:     rgba(100,80,200,.12);
+  --accent:     #7c3aed;
+  --accent-2:   #2563eb;
+  --accent-dim: #7c3aed15;
+  --text:       #3d3857;
+  --text-dim:   #6b6690;
+  --heading:    #1a1530;
+  --grid-line:  rgba(124,58,237,.04);
+  --glow:       rgba(124,58,237,.06);
+  --nav-bg:     rgba(245,244,255,.88);
+  --menu-bg:    rgba(245,244,255,.97);
+  --scrollbar:  #c9c3ee;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   SHARED TOKENS
-════════════════════════════════════════════════════════════════ */
+/* ─── TOKEN BERSAMA ────────────────────────────────────────── */
 :root {
-  --font-head: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'DM Mono', monospace;
-  --radius:    12px;
-  --trans:     .25s ease;
+  --font-head: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --radius: 12px;
+  --trans: .25s ease;
 
-  /* skill icon colors */
   --clr-vue:    #42d392;
   --clr-nuxt:   #00dc82;
+  --clr-react:  #61dafb;
   --clr-js:     #f7df1e;
   --clr-html:   #e44d26;
   --clr-tw:     #38bdf8;
@@ -470,9 +522,7 @@ onUnmounted(() => {
   --clr-php:    #9b7fd4;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESET & BASE
-════════════════════════════════════════════════════════════════ */
+/* ─── RESET & BASE ─────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
@@ -483,19 +533,29 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background .3s ease, color .3s ease;
 }
+img { max-width: 100%; }
+section[id] { scroll-margin-top: 4.5rem; }   /* judul tidak tertutup navbar saat klik menu */
 ::selection { background: var(--accent); color: #fff; }
 ::-webkit-scrollbar       { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #2a2550; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-/* ═══════════════════════════════════════════════════════════════
-   LAYOUT
-════════════════════════════════════════════════════════════════ */
-.site-wrapper { position: relative; min-height: 100vh; }
+/* Fokus keyboard yang jelas */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: fixed; top: .5rem; left: .5rem; z-index: 200;
+  background: var(--accent); color: #fff; padding: .5rem 1rem; border-radius: 8px;
+  text-decoration: none; transform: translateY(-200%);
+  transition: transform var(--trans);
+}
+.skip-link:focus { transform: none; }
+
+/* ─── LAYOUT ───────────────────────────────────────────────── */
+.site-wrapper { position: relative; min-height: 100vh; overflow-x: clip; }
 .container    { max-width: 1100px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2rem); }
 
-/* Background grid */
 .bg-grid {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
@@ -503,12 +563,9 @@ body {
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 60px 60px;
   mask-image: radial-gradient(ellipse 80% 80% at 50% 20%, black, transparent);
-  transition: background-image .3s ease;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   SCROLL REVEAL
-════════════════════════════════════════════════════════════════ */
+/* ─── SCROLL REVEAL ────────────────────────────────────────── */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -517,21 +574,16 @@ body {
 }
 .reveal.revealed { opacity: 1; transform: none; }
 
-/* ═══════════════════════════════════════════════════════════════
-   NAVBAR
-════════════════════════════════════════════════════════════════ */
+/* ─── NAVBAR ───────────────────────────────────────────────── */
 .navbar {
   position: fixed; top: 0; width: 100%; z-index: 100;
   padding: .875rem 0;
   transition: background var(--trans), box-shadow var(--trans), backdrop-filter var(--trans);
 }
 .navbar.scrolled {
-  background: rgba(12,11,26,.88);
+  background: var(--nav-bg);
   backdrop-filter: blur(16px);
   box-shadow: 0 1px 0 var(--border);
-}
-[data-theme="light"] .navbar.scrolled {
-  background: rgba(245,244,255,.88);
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; }
 
@@ -558,10 +610,8 @@ body {
 .nav-link:hover, .nav-link.active { color: var(--accent); }
 .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 
-/* Nav right group */
 .nav-right { display: flex; align-items: center; gap: .75rem; }
 
-/* Theme toggle button */
 .theme-btn {
   background: var(--surface); border: 1px solid var(--border);
   color: var(--text); font-size: 1rem;
@@ -572,10 +622,9 @@ body {
 }
 .theme-btn:hover { color: var(--accent); border-color: var(--accent); transform: rotate(20deg); }
 
-/* Hamburger */
 .menu-btn {
   display: none; flex-direction: column; gap: 5px;
-  background: none; border: none; cursor: pointer; padding: 4px;
+  background: none; border: none; cursor: pointer; padding: 8px;
 }
 .menu-btn span {
   display: block; width: 22px; height: 2px;
@@ -589,12 +638,11 @@ body {
 
 .mobile-menu {
   display: flex; flex-direction: column;
-  background: rgba(12,11,26,.97);
+  background: var(--menu-bg);
   backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
   padding: 1rem 0;
 }
-[data-theme="light"] .mobile-menu { background: rgba(245,244,255,.97); }
 .mobile-link {
   padding: .75rem 1.5rem; color: var(--text);
   text-decoration: none; font-weight: 500;
@@ -602,14 +650,12 @@ body {
 }
 .mobile-link:hover { color: var(--accent); padding-left: 2rem; }
 
-/* Slide-down transition */
 .slide-down-enter-active, .slide-down-leave-active { transition: transform .3s ease, opacity .3s ease; }
 .slide-down-enter-from, .slide-down-leave-to { transform: translateY(-12px); opacity: 0; }
 
-/* ═══════════════════════════════════════════════════════════════
-   HERO
-════════════════════════════════════════════════════════════════ */
+/* ─── HERO ─────────────────────────────────────────────────── */
 .hero {
+  min-height: 100vh;
   min-height: 100svh;
   display: flex; align-items: center;
   padding-top: 5rem; padding-bottom: 3rem;
@@ -618,10 +664,9 @@ body {
 .hero::before {
   content: ''; position: absolute;
   top: -10%; left: 50%; transform: translateX(-50%);
-  width: 700px; height: 500px;
+  width: min(700px, 100%); height: 500px;
   background: radial-gradient(ellipse, var(--glow) 0%, transparent 70%);
   pointer-events: none;
-  transition: background .3s ease;
 }
 .hero-inner {
   display: grid;
@@ -656,13 +701,13 @@ body {
   font-family: var(--font-head);
   font-size: clamp(1.6rem, 3.5vw, 2.6rem);
   font-weight: 700; color: var(--text-dim);
-  margin-bottom: 1.25rem; letter-spacing: -.02em;
+  margin-bottom: 1.25rem; letter-spacing: -.02em; line-height: 1.2;
 }
 .hero-sub em {
   font-style: italic;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
 }
 
 .hero-desc {
@@ -670,7 +715,6 @@ body {
   max-width: 500px; margin-bottom: 1.5rem; line-height: 1.8;
 }
 
-/* Badge */
 .badge {
   display: inline-flex; align-items: center; gap: .5rem;
   background: var(--accent-dim); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
@@ -684,9 +728,12 @@ body {
 
 .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-/* ─── Foto Profil ──────────────────────────────────────────── */
+/* Foto profil */
 .hero-photo { display: flex; justify-content: center; }
-.photo-frame { position: relative; width: 300px; height: 340px; }
+.photo-frame {
+  position: relative; isolation: isolate;
+  width: min(360px, 100%); aspect-ratio: 360 / 410;
+}
 .photo-img {
   width: 100%; height: 100%;
   object-fit: cover; object-position: top;
@@ -695,7 +742,7 @@ body {
   transition: filter var(--trans);
 }
 [data-theme="light"] .photo-img { filter: grayscale(10%) brightness(1); }
-.photo-frame:hover .photo-img { filter: grayscale(0) brightness(1); }
+.photo-frame:hover .photo-img { filter: none; transform: translateY(-4px); }
 
 .photo-placeholder {
   width: 100%; height: 100%; border-radius: var(--radius);
@@ -712,29 +759,23 @@ body {
   padding: .3rem .6rem; border-radius: 6px; word-break: break-all;
 }
 .photo-border {
-  position: absolute; inset: -10px -10px auto auto;
-  width: calc(100% + 10px); height: calc(100% + 10px);
-  border: 1.5px solid var(--accent);
-  border-radius: var(--radius); z-index: -1;
-  transition: transform var(--trans);
+  display: none;
 }
 .photo-frame:hover .photo-border { transform: translate(4px, -4px); }
 
-/* ═══════════════════════════════════════════════════════════════
-   SECTIONS
-════════════════════════════════════════════════════════════════ */
-.section     { padding: 6rem 0; position: relative; }
-.bg-alt      { background: var(--bg-alt); transition: background .3s ease; }
+/* ─── SECTIONS ─────────────────────────────────────────────── */
+.section { padding: 6rem 0; position: relative; }
+.bg-alt  { background: var(--bg-alt); transition: background .3s ease; }
 
 .section-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 3.5rem; }
 .section-num   { font-family: var(--font-mono); color: var(--accent); font-size: .875rem; }
 .section-title {
   font-family: var(--font-head); font-weight: 700;
-  font-size: clamp(1.5rem, 3vw, 2rem); color: var(--heading); white-space: nowrap;
+  font-size: clamp(1.5rem, 3vw, 2rem); color: var(--heading);
 }
 .section-line { flex-grow: 1; height: 1px; background: var(--border); max-width: 280px; }
 
-/* ─── Tentang ──────────────────────────────────────────────── */
+/* Tentang */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
 .about-text p { color: var(--text); line-height: 1.85; margin-bottom: 1.25rem; font-size: 1.0625rem; }
 .accent-text  { color: var(--accent); font-weight: 600; }
@@ -756,30 +797,29 @@ body {
 }
 .skill-item i { font-size: 1.125rem; width: 1.25rem; text-align: center; }
 
-/* skill icon colors */
-.clr-vue   { color: var(--clr-vue);   }
-.clr-nuxt  { color: var(--clr-nuxt);  }
-.clr-js    { color: var(--clr-js);    }
-.clr-html  { color: var(--clr-html);  }
-.clr-tw    { color: var(--clr-tw);    }
-.clr-git   { color: var(--clr-git);   }
-.clr-go    { color: var(--clr-go);    }
-.clr-mysql { color: var(--clr-mysql); }
-.clr-ubuntu{ color: var(--clr-ubuntu);}
-.clr-php   { color: var(--clr-php);   }
+.clr-vue    { color: var(--clr-vue); }
+.clr-nuxt   { color: var(--clr-nuxt); }
+.clr-react  { color: var(--clr-react); }
+.clr-js     { color: var(--clr-js); }
+.clr-html   { color: var(--clr-html); }
+.clr-tw     { color: var(--clr-tw); }
+.clr-git    { color: var(--clr-git); }
+.clr-go     { color: var(--clr-go); }
+.clr-mysql  { color: var(--clr-mysql); }
+.clr-ubuntu { color: var(--clr-ubuntu); }
+.clr-php    { color: var(--clr-php); }
 
-/* ─── Proyek ───────────────────────────────────────────────── */
+/* Proyek */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 1.5rem;
 }
 .project-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 2rem;
   display: flex; flex-direction: column; gap: .875rem;
-  transition: border-color var(--trans), transform var(--trans), box-shadow var(--trans),
-              background .3s ease;
+  transition: border-color var(--trans), transform var(--trans), box-shadow var(--trans), background .3s ease;
 }
 .project-card:hover {
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
@@ -808,8 +848,9 @@ body {
   font-family: var(--font-mono); font-size: .75rem; color: var(--text-dim);
 }
 .tech-item i { font-size: .9rem; }
+.tech-img { width: 14px; height: 14px; object-fit: contain; }
 
-/* ─── Kontak ───────────────────────────────────────────────── */
+/* Kontak */
 .contact-wrap    { text-align: center; max-width: 580px; margin-inline: auto; }
 .contact-eyebrow { font-family: var(--font-mono); font-size: .875rem; color: var(--accent); margin-bottom: .75rem; }
 .contact-title   {
@@ -819,7 +860,7 @@ body {
 }
 .contact-desc { color: var(--text); line-height: 1.8; margin-bottom: 2.5rem; }
 
-/* ─── Tombol ───────────────────────────────────────────────── */
+/* Tombol */
 .btn-primary, .btn-outline {
   display: inline-flex; align-items: center; gap: .5rem;
   font-family: var(--font-head); font-weight: 700; font-size: .9375rem;
@@ -830,47 +871,37 @@ body {
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff; border: 2px solid transparent;
-  box-shadow: 0 0 0 0 var(--accent-dim);
 }
-.btn-primary:hover {
-  opacity: .9;
-  box-shadow: 0 0 24px var(--accent-dim);
-  transform: translateY(-2px);
-}
-.btn-outline {
-  background: transparent; color: var(--accent);
-  border: 2px solid var(--accent);
-}
+.btn-primary:hover { opacity: .9; box-shadow: 0 0 24px var(--accent-dim); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
 .btn-outline:hover { background: var(--accent-dim); transform: translateY(-2px); }
 .btn-lg { padding: .9rem 2.25rem; font-size: 1rem; }
 
-/* ─── Footer ───────────────────────────────────────────────── */
+/* Footer */
 .footer {
   padding: 2.5rem 1rem; text-align: center;
   border-top: 1px solid var(--border);
   font-size: .85rem; color: var(--text-dim);
-  transition: border-color .3s ease;
 }
 .footer-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
 .footer-social a { color: var(--text-dim); font-size: 1.125rem; text-decoration: none; transition: color var(--trans); }
 .footer-social a:hover { color: var(--accent); }
 .footer-sub { margin-top: .35rem; font-size: .75rem; }
 
-/* ─── Sidebar Desktop ──────────────────────────────────────── */
+/* Sidebar (hanya di layar lebar agar tidak menimpa konten) */
 .sidebar-social, .sidebar-email {
   display: none; position: fixed; bottom: 0; z-index: 50;
   flex-direction: column; align-items: center;
 }
-.sidebar-social { left: clamp(1rem, 3vw, 2.5rem); gap: 1.5rem; }
+.sidebar-social { left: clamp(1rem, 2vw, 2.5rem); gap: 1.5rem; }
 .sidebar-social::after, .sidebar-email::after {
   content: ''; display: block; width: 1px; height: 6rem;
   background: var(--text-dim); margin-top: 1.5rem;
-  transition: background .3s ease;
 }
 .sidebar-social ul { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
 .sidebar-social a { color: var(--text-dim); font-size: 1.0625rem; text-decoration: none; transition: color var(--trans), transform var(--trans); }
 .sidebar-social a:hover { color: var(--accent); transform: translateY(-3px); }
-.sidebar-email { right: clamp(1rem, 3vw, 2.5rem); }
+.sidebar-email { right: clamp(1rem, 2vw, 2.5rem); }
 .email-link {
   writing-mode: vertical-rl; font-family: var(--font-mono);
   font-size: .75rem; letter-spacing: .12em; color: var(--text-dim);
@@ -879,29 +910,33 @@ body {
 }
 .email-link:hover { color: var(--accent); }
 
-/* ═══════════════════════════════════════════════════════════════
-   RESPONSIVE
-════════════════════════════════════════════════════════════════ */
-@media (min-width: 768px) {
+/* ─── RESPONSIVE ───────────────────────────────────────────── */
+@media (min-width: 1200px) {
   .sidebar-social, .sidebar-email { display: flex; }
-  .md-hide { display: none; }
-  .menu-btn { display: none; }
-  .nav-links { display: flex; }
+  .lg-hide { display: none; }
 }
 @media (max-width: 767px) {
   .nav-links { display: none; }
   .menu-btn  { display: flex; }
-  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; }
   .hero-photo { order: -1; }
-  .photo-frame { width: 200px; height: 220px; }
+  .photo-frame { width: min(300px, 80%); }
   .hero-cta { justify-content: center; }
   .hero-desc { margin-inline: auto; }
-  .badge { margin-inline: auto; }
+  .hero-greeting { justify-content: center; }
   .about-grid { grid-template-columns: 1fr; }
   .section-line { display: none; }
+  .section { padding: 4.5rem 0; }
 }
 @media (max-width: 480px) {
   .hero-name { font-size: 2.4rem; }
-  .projects-grid { grid-template-columns: 1fr; }
+  .skill-grid { grid-template-columns: 1fr; }
+}
+
+/* Hormati preferensi "kurangi gerakan" */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>

@@ -282,12 +282,12 @@ onUnmounted(() => {
           <div class="about-text">
             <p class="reveal" style="--delay:.1s">
               Halo! Nama saya <strong>{{ profil.namaPanggilan }}</strong> dan saya sangat
-              tertarik dalam menciptakan hal-hal yang hidup di internet. Minat saya
-              pada pengembangan web dan ini adalah hobi yang saya tekuni sejak masa perkuliahan, 
+              tertarik dalam menciptakan hal-hal yang menarik di internet. Minat saya
+              pada web develope dan ini adalah hobi yang saya tekuni sejak masa perkuliahan, 
             </p>
             <p class="reveal" style="--delay:.2s">
               Saat ini, fokus utama saya adalah membangun produk yang aksesibel,
-              inklusif, dan memberikan pengalaman digital memuaskan menggunakan
+              inklusif, memecah masalah dan memberikan solusi digital serta memberikan pengalaman digital memuaskan menggunakan
               <span class="accent-text">Vue.js, React</span> dan ekosistemnya.
             </p>
           </div>
