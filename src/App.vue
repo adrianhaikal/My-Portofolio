@@ -6,11 +6,10 @@ const profil = {
   logo:            "Adrian",
   namaPanggilan:   "Adrian",
   namaLengkap:     "Adrian Haikal",
-  peran:           "Full Stack Developer",
-  // TODO: ganti "3.X" dengan IPK asli / ubah kalimatnya sebelum dipublikasikan
-  deskripsiPendek: "I am a fresh graduate with a GPA of 3.X who is interested in the field of frontend development.",
+  peran:           "Full-stack Developer",
+  deskripsiPendek: "Lulusan baru yang berfokus pada pengembangan web dan senang membangun solusi digital yang bermanfaat.",
   email:           "ikoladrian@gmail.com",
-  foto:            "/assets/myprofile.png",
+  foto:            "/assets/profile.jpeg",
   statusTersedia:  true,
 };
 
@@ -19,16 +18,15 @@ const mailUrl = computed(
 );
 
 const menu = [
-  { id: 1, nama: "Home", href: "#beranda" },
-  { id: 2, nama: "About", href: "#tentang" },
-  { id: 3, nama: "Project",  href: "#proyek"  },
-  { id: 4, nama: "Contact",  href: "#kontak"  },
+  { id: 1, nama: "Beranda", href: "#beranda" },
+  { id: 2, nama: "Tentang", href: "#tentang" },
+  { id: 3, nama: "Proyek",  href: "#proyek"  },
+  { id: 4, nama: "Kontak",  href: "#kontak"  },
 ];
 const sectionIds = menu.map(m => m.href.slice(1));
 
 const keahlian = [
   { nama: "Vue.js",            ikon: "fa-brands fa-vuejs",          warna: "clr-vue"    },
-  { nama: "Nuxt.js",           ikon: "fa-brands fa-vuejs",          warna: "clr-nuxt"   },
   { nama: "React",             ikon: "fa-brands fa-react",          warna: "clr-react"  },
   { nama: "JavaScript (ES6+)", ikon: "fa-brands fa-js",             warna: "clr-js"     },
   { nama: "HTML & CSS",        ikon: "fa-brands fa-html5",          warna: "clr-html"   },
@@ -36,9 +34,8 @@ const keahlian = [
   { nama: "Git & GitHub",      ikon: "fa-brands fa-github",         warna: "clr-git"    },
   { nama: "Gin Framework",     ikon: "fa-brands fa-golang",         warna: "clr-go"     },
   { nama: "MySQL",             ikon: "fa-solid fa-database",        warna: "clr-mysql"  },
-  { nama: "Ubuntu",            ikon: "fa-brands fa-ubuntu",         warna: "clr-ubuntu" },
   { nama: "PHP",               ikon: "fa-brands fa-php",            warna: "clr-php"    },
-  { nama: "Vercel",            ikon: "fa-solid fa-square-caret-up", warna: "clr-git"    },
+  { nama: "Python & OpenCV",   ikon: "fa-brands fa-python",         warna: "clr-python" },
 ];
 
 // github / link diisi null jika belum ada → tombolnya otomatis disembunyikan
@@ -46,7 +43,7 @@ const proyek = [
   {
     id: 1,
     judul: "Activity Monitoring System",
-    deskripsi: "Program pemantauan aktivitas yang terintegrasi dengan Explorer, webcam, dan screen recording untuk mendeteksi aktivitas pengguna.",
+    deskripsi: "Aplikasi pemantauan aktivitas pada komputer Windows dengan integrasi webcam dan perekaman layar.",
     teknologi: [
       { nama: "Python",  ikon: "fa-brands fa-python" },
       { nama: "OpenCV",  img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" },
@@ -59,8 +56,8 @@ const proyek = [
   },
   {
     id: 2,
-    judul: "Website Index Movies & Trending Movies",
-    deskripsi: "Kloning antarmuka web streaming dengan TMDB API. Pencarian cerdas, trailer, dan daftar tontonan.",
+    judul: "Katalog Film & Film Populer",
+    deskripsi: "Situs katalog film berbasis TMDB API dengan fitur pencarian, trailer, dan daftar tontonan.",
     teknologi: [
       { nama: "React",      ikon: "fa-brands fa-react" },
       { nama: "Gin",        ikon: "fa-brands fa-golang" },
@@ -73,8 +70,8 @@ const proyek = [
   },
   {
     id: 3,
-    judul: "Dashboard Management Keuangan",
-    deskripsi: "Sistem pencatatan pemasukan & pengeluaran serta analisis keuangan dengan PHP native dan MySQL.",
+    judul: "Dashboard Keuangan",
+    deskripsi: "Sistem pencatatan pemasukan dan pengeluaran serta ringkasan keuangan dengan PHP dan MySQL.",
     teknologi: [
       { nama: "PHP",    ikon: "fa-brands fa-php" },
       { nama: "MySQL",  ikon: "fa-solid fa-database" },
@@ -211,7 +208,7 @@ onUnmounted(() => {
 
 <template>
   <div class="site-wrapper">
-    <a href="#tentang" class="skip-link">Lewati ke konten</a>
+    <a href="#konten-utama" class="skip-link">Lewati ke konten</a>
 
     <div class="bg-grid" aria-hidden="true"></div>
 
@@ -269,19 +266,19 @@ onUnmounted(() => {
       </Transition>
     </nav>
 
-    <main>
+    <main id="konten-utama" tabindex="-1">
       <!-- ═══════════════ HERO ═══════════════ -->
       <section id="beranda" class="hero">
         <div class="container hero-inner">
           <div class="hero-text">
             <p class="hero-greeting reveal" style="--delay:.1s">
-              <span class="dot" aria-hidden="true"></span> Hello, my name is
+              <span class="dot" aria-hidden="true"></span> Halo, saya
             </p>
             <h1 class="hero-name reveal" style="--delay:.25s">
               {{ profil.namaLengkap }}<span class="accent">.</span>
             </h1>
             <p class="hero-sub reveal" style="--delay:.4s">
-              I'm a <em>{{ profil.peran }}</em>.
+              <em>{{ profil.peran }}</em>
             </p>
             <p class="hero-desc reveal" style="--delay:.55s">
               {{ profil.deskripsiPendek }}
@@ -289,12 +286,12 @@ onUnmounted(() => {
 
             <div v-if="profil.statusTersedia" class="badge reveal" style="--delay:.65s">
               <span class="badge-dot" aria-hidden="true"></span>
-              I am open to work!
+              Terbuka untuk peluang baru
             </div>
 
             <div class="hero-cta reveal" style="--delay:.7s">
-              <a href="#proyek" class="btn-primary">Lihat Karya</a>
-              <a href="#kontak" class="btn-outline">Hubungi Saya</a>
+              <a href="#proyek" class="btn-primary">Lihat proyek</a>
+              <a href="#kontak" class="btn-outline">Hubungi saya</a>
             </div>
           </div>
 
@@ -312,7 +309,7 @@ onUnmounted(() => {
               <div v-else class="photo-placeholder">
                 <i class="fa-regular fa-user photo-icon" aria-hidden="true"></i>
                 <p class="photo-hint">Foto belum tersedia</p>
-                <code class="photo-code">profil.foto = '/assets/myprofile.png'</code>
+                <code class="photo-code">profil.foto = '/assets/profile.jpeg'</code>
               </div>
               <div class="photo-border" aria-hidden="true"></div>
             </div>
@@ -332,14 +329,12 @@ onUnmounted(() => {
           <div class="about-grid">
             <div class="about-text">
               <p class="reveal" style="--delay:.1s">
-                Halo! Nama saya <strong>{{ profil.namaPanggilan }}</strong> dan saya sangat
-                tertarik menciptakan hal-hal yang menarik pada internet saat ini. develope web adalah
-                hobi yang saya tekuni sejak masa perkuliahan.
+                Halo, saya <strong>{{ profil.namaPanggilan }}</strong>. Saya tertarik pada
+                pengembangan web dan senang mengubah ide menjadi pengalaman digital yang mudah digunakan.
               </p>
               <p class="reveal" style="--delay:.2s">
-                Saat ini fokus utama saya adalah membangun produk yang aksesibel,
-                inklusif, memecah masalah menjadi beberapa bagian, dan memberi solusi digital yang sesuai menggunakan
-                <span class="accent-text">Vue.js, React</span> beserta ekosistemnya.
+                Saya berfokus pada antarmuka yang jelas dan solusi yang fungsional,
+                menggunakan <span class="accent-text">Vue.js, React</span> serta teknologi web lainnya.
               </p>
             </div>
 
@@ -369,7 +364,7 @@ onUnmounted(() => {
         <div class="container">
           <div class="section-heading reveal">
             <span class="section-num">02.</span>
-            <h2 id="judul-proyek" class="section-title">Hal yang Telah Saya Buat</h2>
+            <h2 id="judul-proyek" class="section-title">Proyek pilihan</h2>
             <div class="section-line"></div>
           </div>
 
@@ -416,11 +411,11 @@ onUnmounted(() => {
             </p>
             <h2 id="judul-kontak" class="contact-title">Mari Terhubung</h2>
             <p class="contact-desc">
-              Saat ini saya terbuka untuk peluang baru. inbox saya selalu terbuka baik Anda punya pertanyaan, sesuatu yang didiskusikan, tawaran pekerjaan, atau sekadar ingin menyapa,
-              saya akan berusaha membalas secepat mungkin!
+              Saya terbuka untuk peluang kerja, kolaborasi, atau obrolan seputar teknologi.
+              Silakan kirim pesan melalui email.
             </p>
             <a :href="mailUrl" target="_blank" rel="noopener noreferrer" class="btn-outline btn-lg">
-              Send Message <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+              Kirim email <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -434,8 +429,8 @@ onUnmounted(() => {
           <i :class="s.ikon" aria-hidden="true"></i>
         </a>
       </div>
-      <p>© {{ new Date().getFullYear() }} <span class="accent-text">{{ profil.namaPanggilan }}</span>. All Rights Reserved.</p>
-      <p class="footer-sub">Built with Vue 3</p>
+      <p>© {{ new Date().getFullYear() }} <span class="accent-text">{{ profil.namaPanggilan }}</span>. Hak cipta dilindungi.</p>
+      <p class="footer-sub">Dibuat dengan Vue 3</p>
     </footer>
 
     <!-- Sidebar (desktop lebar) -->
@@ -456,49 +451,45 @@ onUnmounted(() => {
 </template>
 
 <style>
-/* Catatan: pindahkan @import font ke <head> index.html (dengan <link rel="preconnect">)
-   agar render lebih cepat. Font Awesome juga harus dimuat di index.html. */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap');
-
 /* ─── TEMA GELAP (default) ─────────────────────────────────── */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg:         #0c0b1a;
-  --bg-alt:     #110f22;
-  --surface:    #181530;
-  --border:     rgba(255,255,255,.07);
-  --accent:     #a78bfa;
-  --accent-2:   #60a5fa;
-  --accent-dim: #a78bfa22;
-  --text:       #bfc0d8;
-  --text-dim:   #8384a3;   /* dinaikkan dari #5e5f7e agar kontras terbaca (WCAG AA) */
-  --heading:    #e8e8f4;
-  --grid-line:  rgba(167,139,250,.025);
-  --glow:       rgba(167,139,250,.07);
-  --nav-bg:     rgba(12,11,26,.88);
-  --menu-bg:    rgba(12,11,26,.97);
-  --scrollbar:  #2a2550;
+  --bg:         #111715;
+  --bg-alt:     #151d1a;
+  --surface:    #1b2420;
+  --border:     rgba(255,255,255,.08);
+  --accent:     #91b6a3;
+  --accent-2:   #91b6a3;
+  --accent-dim: rgba(145,182,163,.12);
+  --text:       #c5cec8;
+  --text-dim:   #9aa8a0;
+  --heading:    #f0f3f0;
+  --grid-line:  rgba(145,182,163,.018);
+  --glow:       rgba(145,182,163,.045);
+  --nav-bg:     rgba(17,23,21,.9);
+  --menu-bg:    rgba(17,23,21,.98);
+  --scrollbar:  #43574c;
 }
 
 /* ─── TEMA TERANG ──────────────────────────────────────────── */
 [data-theme="light"] {
   color-scheme: light;
-  --bg:         #f5f4ff;
-  --bg-alt:     #eeeeff;
+  --bg:         #f6f7f4;
+  --bg-alt:     #eef1ed;
   --surface:    #ffffff;
-  --border:     rgba(100,80,200,.12);
-  --accent:     #7c3aed;
-  --accent-2:   #2563eb;
-  --accent-dim: #7c3aed15;
-  --text:       #3d3857;
-  --text-dim:   #6b6690;
-  --heading:    #1a1530;
-  --grid-line:  rgba(124,58,237,.04);
-  --glow:       rgba(124,58,237,.06);
-  --nav-bg:     rgba(245,244,255,.88);
-  --menu-bg:    rgba(245,244,255,.97);
-  --scrollbar:  #c9c3ee;
+  --border:     rgba(31,55,43,.12);
+  --accent:     #356c52;
+  --accent-2:   #356c52;
+  --accent-dim: rgba(53,108,82,.09);
+  --text:       #39463e;
+  --text-dim:   #59675e;
+  --heading:    #17251c;
+  --grid-line:  rgba(53,108,82,.025);
+  --glow:       rgba(53,108,82,.045);
+  --nav-bg:     rgba(246,247,244,.9);
+  --menu-bg:    rgba(246,247,244,.98);
+  --scrollbar:  #b8c6bc;
 }
 
 /* ─── TOKEN BERSAMA ────────────────────────────────────────── */
@@ -510,7 +501,6 @@ onUnmounted(() => {
   --trans: .25s ease;
 
   --clr-vue:    #42d392;
-  --clr-nuxt:   #00dc82;
   --clr-react:  #61dafb;
   --clr-js:     #f7df1e;
   --clr-html:   #e44d26;
@@ -518,8 +508,8 @@ onUnmounted(() => {
   --clr-git:    #a0a0b8;
   --clr-go:     #00ADD8;
   --clr-mysql:  #00758F;
-  --clr-ubuntu: #E95420;
   --clr-php:    #9b7fd4;
+  --clr-python: #8ca9c4;
 }
 
 /* ─── RESET & BASE ─────────────────────────────────────────── */
@@ -703,12 +693,7 @@ section[id] { scroll-margin-top: 4.5rem; }   /* judul tidak tertutup navbar saat
   font-weight: 700; color: var(--text-dim);
   margin-bottom: 1.25rem; letter-spacing: -.02em; line-height: 1.2;
 }
-.hero-sub em {
-  font-style: italic;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
+.hero-sub em { color: var(--accent); font-style: normal; }
 
 .hero-desc {
   font-size: 1.0625rem; color: var(--text);
@@ -738,10 +723,10 @@ section[id] { scroll-margin-top: 4.5rem; }   /* judul tidak tertutup navbar saat
   width: 100%; height: 100%;
   object-fit: cover; object-position: top;
   border-radius: var(--radius); display: block;
-  filter: grayscale(15%) brightness(.95);
+  filter: grayscale(8%);
   transition: filter var(--trans);
 }
-[data-theme="light"] .photo-img { filter: grayscale(10%) brightness(1); }
+[data-theme="light"] .photo-img { filter: grayscale(5%); }
 .photo-frame:hover .photo-img { filter: none; transform: translateY(-4px); }
 
 .photo-placeholder {
@@ -798,7 +783,6 @@ section[id] { scroll-margin-top: 4.5rem; }   /* judul tidak tertutup navbar saat
 .skill-item i { font-size: 1.125rem; width: 1.25rem; text-align: center; }
 
 .clr-vue    { color: var(--clr-vue); }
-.clr-nuxt   { color: var(--clr-nuxt); }
 .clr-react  { color: var(--clr-react); }
 .clr-js     { color: var(--clr-js); }
 .clr-html   { color: var(--clr-html); }
@@ -806,8 +790,8 @@ section[id] { scroll-margin-top: 4.5rem; }   /* judul tidak tertutup navbar saat
 .clr-git    { color: var(--clr-git); }
 .clr-go     { color: var(--clr-go); }
 .clr-mysql  { color: var(--clr-mysql); }
-.clr-ubuntu { color: var(--clr-ubuntu); }
 .clr-php    { color: var(--clr-php); }
+.clr-python { color: var(--clr-python); }
 
 /* Proyek */
 .projects-grid {
@@ -869,8 +853,8 @@ section[id] { scroll-margin-top: 4.5rem; }   /* judul tidak tertutup navbar saat
   transition: all var(--trans);
 }
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff; border: 2px solid transparent;
+  background: var(--accent);
+  color: var(--bg); border: 2px solid var(--accent);
 }
 .btn-primary:hover { opacity: .9; box-shadow: 0 0 24px var(--accent-dim); transform: translateY(-2px); }
 .btn-outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
