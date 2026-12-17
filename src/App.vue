@@ -6,15 +6,15 @@ const profil = {
   logo:            "Adrian",
   namaPanggilan:   "Adrian",
   namaLengkap:     "Adrian Haikal",
-  peran:           "Full-stack Developer",
-  deskripsiPendek: "Lulusan baru yang berfokus pada pengembangan web dan senang membangun solusi digital yang bermanfaat.",
-  email:           "ikoladrian@gmail.com",
+  peran:           "Full-stack Developer, IoT Engineer",
+  deskripsiPendek: "",
+  email:           ["ikoladrian@gmail.com", "adrianhaikal@proton.me"],
   foto:            "/assets/profile.jpeg",
   statusTersedia:  true,
 };
 
 const mailUrl = computed(
-  () => `https://mail.google.com/mail/?view=cm&fs=1&to=${profil.email}`
+  () => `https://mail.google.com/mail/?view=cm&fs=1&to=${profil.email[0]}`
 );
 
 const menu = [
@@ -95,6 +95,26 @@ const proyek = [
       { nama: "CSS",        ikon: "fa-brands fa-css3-alt" },
     ],
     github: "https://github.com/Theikol/Earthquake-Warning.git",
+    link: null,
+  },
+  {
+    id: 5, // sebelumnya duplikat id 3 → bikin :key bentrok
+    judul: "Bakery Ecommerce",
+    deskripsi: "Platform e-commerce untuk toko bakery dengan fitur penjualan online dan manajemen inventaris.",
+    teknologi: [
+      { nama: "Laravel",           ikon: "fa-brands fa-laravel" },
+      { nama: "PHP",               ikon: "fa-brands fa-php" },
+      { nama: "MySQL",             ikon: "fa-solid fa-database" },
+      { nama: "Blade",             ikon: "fa-solid fa-code" },
+      { nama: "Tailwind CSS",      ikon: "fa-solid fa-wind" },
+      { nama: "JavaScript",        ikon: "fa-brands fa-js" },
+      { nama: "Scikit-learn",      ikon: "fa-solid fa-brain" },
+      { nama: "Numpy",             img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" },
+      { nama: "Colorama",          ikon: "fa-solid fa-palette" },
+      { nama: "Python-Levenshtein", ikon: "fa-solid fa-spell-check" },
+      { nama: "Tabulate",          ikon: "fa-solid fa-table-list" },
+    ],
+    github: "https://github.com/adrianhaikal/BakeryRefactor.git",
     link: null,
   },
 ];
@@ -329,8 +349,7 @@ onUnmounted(() => {
           <div class="about-grid">
             <div class="about-text">
               <p class="reveal" style="--delay:.1s">
-                Halo, saya <strong>{{ profil.namaPanggilan }}</strong>. Saya tertarik pada
-                pengembangan web dan senang mengubah ide menjadi pengalaman digital yang mudah digunakan.
+                Halo, saya <strong>{{ profil.namaPanggilan }}</strong>. Fresh Graduate S1 Informatika di Universitas Paramadina yang berfokus pada pengembangan web, rekayasa Internet of Things (IoT), dan infrastruktur teknologi. Memiliki pengalaman mengembangkan aplikasi berbasis web menggunakan PHP, Laravel, MySQL, JavaScript, React, serta Go, sekaligus membangun dan mengelola lingkungan server berbasis Linux dan Docker. Terbiasa mengerjakan proyek mulai dari perancangan, implementasi, hingga pemecahan masalah teknis. Memiliki semangat belajar tinggi, kemampuan berpikir sistematis, dan antusiasme untuk mengembangkan solusi teknologi yang inovatif, efisien, serta memberikan manfaat nyata.
               </p>
               <p class="reveal" style="--delay:.2s">
                 Saya berfokus pada antarmuka yang jelas dan solusi yang fungsional,
@@ -364,7 +383,7 @@ onUnmounted(() => {
         <div class="container">
           <div class="section-heading reveal">
             <span class="section-num">02.</span>
-            <h2 id="judul-proyek" class="section-title">Proyek pilihan</h2>
+            <h2 id="judul-proyek" class="section-title">Project Yang Telah Saya Kerjakan</h2>
             <div class="section-line"></div>
           </div>
 
