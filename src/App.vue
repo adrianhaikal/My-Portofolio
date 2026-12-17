@@ -121,7 +121,7 @@ const proyek = [
 
 const sosial = computed(() => [
   { nama: "GitHub",    url: "https://github.com/Theikol",                       ikon: "fa-brands fa-github"      },
-  { nama: "LinkedIn",  url: "https://linkedin.com/in/adrian-haikal-60aa03320",  ikon: "fa-brands fa-linkedin-in" },
+  { nama: "LinkedIn",  url: "https://www.linkedin.com/in/adrian-haikal-akbar-60aa03320",  ikon: "fa-brands fa-linkedin-in" },
   { nama: "Instagram", url: "https://instagram.com/adrianhaikall_",             ikon: "fa-brands fa-instagram"   },
   { nama: "Email",     url: mailUrl.value,                                      ikon: "fa-regular fa-envelope"   },
 ]);
