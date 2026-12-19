@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import EducationExperience from './components/EducationExperience.vue';
 
 // ─── DATA PROFIL ──────────────────────────────────────────────
 const profil = {
@@ -20,8 +21,9 @@ const mailUrl = computed(
 const menu = [
   { id: 1, nama: "Beranda", href: "#beranda" },
   { id: 2, nama: "Tentang", href: "#tentang" },
-  { id: 3, nama: "Proyek",  href: "#proyek"  },
-  { id: 4, nama: "Kontak",  href: "#kontak"  },
+  { id: 3, nama: "Pendidikan & Pengalaman", href: "#pendidikan-pengalaman" },
+  { id: 4, nama: "Proyek",  href: "#proyek"  },
+  { id: 5, nama: "Kontak",  href: "#kontak"  },
 ];
 const sectionIds = menu.map(m => m.href.slice(1));
 
@@ -123,6 +125,7 @@ const sosial = computed(() => [
   { nama: "GitHub",    url: "https://github.com/Theikol",                       ikon: "fa-brands fa-github"      },
   { nama: "LinkedIn",  url: "https://www.linkedin.com/in/adrian-haikal-akbar-60aa03320",  ikon: "fa-brands fa-linkedin-in" },
   { nama: "Instagram", url: "https://instagram.com/adrianhaikall_",             ikon: "fa-brands fa-instagram"   },
+  {nama: "Monnet", url: "https://share.monnett.social/u/nathanln_?lang=en", ikon: "fa-solid fa-circle-nodes" },
   { nama: "Email",     url: mailUrl.value,                                      ikon: "fa-regular fa-envelope"   },
 ]);
 
@@ -349,7 +352,7 @@ onUnmounted(() => {
           <div class="about-grid">
             <div class="about-text">
               <p class="reveal" style="--delay:.1s">
-                Halo, saya <strong>{{ profil.namaPanggilan }}</strong>. Fresh Graduate S1 Informatika di Universitas Paramadina yang berfokus pada pengembangan web, rekayasa Internet of Things (IoT), dan infrastruktur teknologi. Memiliki pengalaman mengembangkan aplikasi berbasis web menggunakan PHP, Laravel, MySQL, JavaScript, React, serta Go, sekaligus membangun dan mengelola lingkungan server berbasis Linux dan Docker. Terbiasa mengerjakan proyek mulai dari perancangan, implementasi, hingga pemecahan masalah teknis. Memiliki semangat belajar tinggi, kemampuan berpikir sistematis, dan antusiasme untuk mengembangkan solusi teknologi yang inovatif, efisien, serta memberikan manfaat nyata.
+                Halo, saya <strong>{{ profil.namaPanggilan }}</strong>. Mahasiswa Informatika Universitas Paramadina yang sedang mengembangkan kemampuan di bidang pengembangan web, rekayasa Internet of Things (IoT), dan infrastruktur teknologi. Memiliki pengalaman mengembangkan aplikasi berbasis web menggunakan PHP, Laravel, MySQL, JavaScript, React, serta Go, sekaligus membangun dan mengelola lingkungan server berbasis Linux dan Docker. Terbiasa mengerjakan proyek mulai dari perancangan, implementasi, hingga pemecahan masalah teknis. Memiliki semangat belajar tinggi, kemampuan berpikir sistematis, dan antusiasme untuk mengembangkan solusi teknologi yang inovatif, efisien, serta memberikan manfaat nyata.
               </p>
               <p class="reveal" style="--delay:.2s">
                 Saya berfokus pada antarmuka yang jelas dan solusi yang fungsional,
@@ -378,11 +381,14 @@ onUnmounted(() => {
         </div>
       </section>
 
+      <!-- ═══════════════ PENDIDIKAN & PENGALAMAN ═══════════════ -->
+      <EducationExperience />
+
       <!-- ═══════════════ PROYEK ═══════════════ -->
       <section id="proyek" class="section" aria-labelledby="judul-proyek">
         <div class="container">
           <div class="section-heading reveal">
-            <span class="section-num">02.</span>
+            <span class="section-num">03.</span>
             <h2 id="judul-proyek" class="section-title">Project Yang Telah Saya Kerjakan</h2>
             <div class="section-line"></div>
           </div>
@@ -426,7 +432,7 @@ onUnmounted(() => {
         <div class="container">
           <div class="contact-wrap reveal">
             <p class="contact-eyebrow">
-              <span class="section-num">03.</span> Apa Selanjutnya?
+              <span class="section-num">04.</span> Apa Selanjutnya?
             </p>
             <h2 id="judul-kontak" class="contact-title">Mari Terhubung</h2>
             <p class="contact-desc">
@@ -470,6 +476,8 @@ onUnmounted(() => {
 </template>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap');
+
 /* ─── TEMA GELAP (default) ─────────────────────────────────── */
 :root,
 [data-theme="dark"] {
@@ -740,7 +748,7 @@ section[id] { scroll-margin-top: 4.5rem; }   /* judul tidak tertutup navbar saat
 }
 .photo-img {
   width: 100%; height: 100%;
-  object-fit: cover; object-position: top;
+  object-fit: cover; object-position: center;
   border-radius: var(--radius); display: block;
   filter: grayscale(8%);
   transition: filter var(--trans);
